@@ -1,0 +1,24 @@
+import React, { useState } from 'react';
+import { usePortalStore } from '../context/PortalContext';
+import TradeTable from '../components/TradeTable';
+
+export default function Trades() {
+  const { trades } = usePortalStore();
+  const [filterQuery, setFilterQuery] = useState('');
+
+  const filtered = trades.filter(t => t.clientId.toLowerCase().includes(filterQuery.toLowerCase()));
+
+  return (
+    <div>
+      <h2 style={{ fontSize: '20px', fontWeight: '700', marginBottom: '16px' }}>Master Trade Transaction Audits</h2>
+      <input
+        type="text"
+        placeholder="Filter by Client ID Reference..."
+        value={filterQuery}
+        onChange={(e) => setFilterQuery(e.target.value)}
+        style={{ padding: '10px 16px', width: '300px', borderRadius: '6px', border: '1px solid #cbd5e1', marginBottom: '20px', fontSize: '14px' }}
+      />
+      <TradeTable dataset={filtered} />
+    </div>
+  );
+}
